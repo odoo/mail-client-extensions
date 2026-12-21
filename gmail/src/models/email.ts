@@ -133,7 +133,7 @@ export class Email {
 
         // @ts-ignore
         const messageEmlB64 = gmailResponse.data.raw;
-        const messageEml = atob(messageEmlB64.replaceAll("-", "+").replaceAll("_", "/"));
+        const messageEml = Buffer.from(messageEmlB64, "base64url");
 
         const mail = await simpleParser(messageEml);
         return [
